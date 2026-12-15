@@ -17,3 +17,7 @@ RoseOS uses CachyOS as its upstream base distribution. CachyOS is Arch-based, bu
 Smithay is compositor infrastructure, not a widget toolkit. The shell is expected to run as a Wayland client and use appropriate protocols (including layer-shell where supported) for desktop surfaces.
 
 The UI framework is intentionally undecided. A technical spike should compare candidate frameworks for rendering quality, accessibility, input, Wayland integration, packaging, maintainability and licensing before a dependency becomes foundational.
+
+## Hardware validation
+
+The first reference device and CachyOS test matrix are documented in [hardware/reference-device.md](../hardware/reference-device.md).

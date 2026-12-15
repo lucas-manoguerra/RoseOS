@@ -42,6 +42,10 @@ cargo test --workspace
 
 See [Architecture](docs/architecture/README.md), [CachyOS base design](docs/architecture/cachyos-base.md), [ADR 0001](docs/adr/0001-platform-architecture.md), [ADR 0002 (superseded)](docs/adr/0002-arch-linux-base.md) and [ADR 0003](docs/adr/0003-cachyos-base.md).
 
+## Hardware reference
+
+The first local validation target is documented in [Hardware reference: ASUS VivoBook X512DAP/F512DA](docs/hardware/reference-device.md). This is a test device, not the final minimum system requirement.
+
 ## Contributing
 
 The project is in its foundation phase. Start with architecture discussions and small, focused changes. Proposed changes should explain their motivation, alternatives, and impact on the user experience.
