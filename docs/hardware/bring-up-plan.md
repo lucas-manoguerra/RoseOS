@@ -2,7 +2,7 @@
 
 - **Target:** ASUS VivoBook X512DAP/F512DA.
 - **Base:** CachyOS, x86-64-v3 package tier.
-- **Status:** Planning and host inventory complete; CachyOS boot test pending.
+- **Status:** Host inventory and CachyOS developer sandbox complete; QEMU/KVM smoke test passed; live-ISO boot pending.
 
 ## Goal
 
@@ -25,25 +25,26 @@ Make the first RoseOS developer/live image boot and run reliably on the local AS
 
 ## Build and test constraints
 
-The current Ubuntu host has 9.2 GiB of visible RAM and approximately 22 GB free on its 119.2 GB NVMe. That free space is tight for a full desktop ISO build. First estimate the chosen profile's build/output footprint; prefer a separate build disk rather than risk filling the Ubuntu system partition.
+The current Ubuntu host has 9.2 GiB of visible RAM and approximately 17 GB free on its 119.2 GB NVMe after creating the development sandbox. That space is tight for a full desktop ISO build. First estimate the chosen profile's build/output footprint; do not start the full CachyOS desktop profile. ISO work is isolated in the roseos-iso-workspace Docker volume, but that volume still consumes the same physical NVMe.
 
 CachyOS's Live ISO build script only uses its RAM-backed build directory when requested on systems with more than 23 GB RAM. This laptop does not meet that threshold. Use disk-backed build storage on a separate drive.
 
-KVM is available in the host kernel, but QEMU and virt-manager were not found during inventory. The first hardware validation should be a live boot on the real laptop; do not alter the installed Ubuntu partitions or bootloader. A VM can be added later for repeatable smoke tests once a suitable hypervisor is installed and storage is available.
+A pinned CachyOS Docker sandbox now provides Rust, ArchISO and QEMU. The RoseOS workspace is mounted read-only, Cargo output and ISO work live in separate Docker volumes, and the container is limited to 2 CPUs and 3 GiB RAM. The host's /dev/kvm is available inside the container; a QEMU/KVM start-stop smoke test passed. The GTK/Wayland VM launcher is prepared, but no ISO has been booted yet. VM tests will check boot and virtual hardware before a later physical live-USB test on the ASUS.
 
 ## Test order
 
-1. Build and verify the RoseOS/CachyOS live image without touching the internal disk.
-2. Boot the image in UEFI mode from external media.
-3. Confirm CPU baseline, NVMe visibility, amdgpu, panel resolution and brightness.
-4. Confirm Wi-Fi, Bluetooth, audio, touchpad, webcam and battery reporting.
-5. Test suspend/resume, lid close/open and shutdown.
-6. Record logs and known issues before enabling the graphical shell by default.
+1. Create a small RoseOS live profile tailored to the ASUS reference device.
+2. Estimate package, work-directory, squashfs and ISO sizes before starting the build.
+3. Build the image in the roseos-iso-workspace volume.
+4. Boot it in QEMU/KVM with UEFI/OVMF and a disposable or absent virtual disk.
+5. Confirm boot, kernel, initramfs, live session and virtual networking.
+6. Only after the VM boot passes, plan a separate physical USB test to validate the actual AMD GPU, Realtek Wi-Fi, audio, touchpad, camera, battery and suspend/resume.
 
 ## Safety rules
 
 - Keep Ubuntu as the local development host during the initial bring-up.
 - Do not install to, repartition, format or write an image to the internal NVMe.
+- QEMU guests must not be given the host NVMe or EFI partition; use only disposable qcow2 images.
 - Do not change UEFI/Secure Boot settings as part of initial testing.
 - Only use external test media after verifying its device identity and obtaining explicit approval before writing it.
 - Do not declare hardware support based on PCI enumeration alone; test the actual user-visible function.

@@ -1,0 +1,7 @@
+.git
+target
+**/target
+build
+out
+*.iso
+*.qcow2

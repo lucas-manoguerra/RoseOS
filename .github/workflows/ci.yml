@@ -29,3 +29,6 @@ jobs:
 
       - name: Run tests
         run: cargo test --workspace
+
+      - name: Check sandbox scripts
+        run: bash -n tools/sandbox/run-vm.sh

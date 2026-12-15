@@ -46,6 +46,10 @@ See [Architecture](docs/architecture/README.md), [CachyOS base design](docs/arch
 
 The first local validation target and bring-up checklist are documented in [Hardware reference: ASUS VivoBook X512DAP/F512DA](docs/hardware/reference-device.md) and [first hardware bring-up plan](docs/hardware/bring-up-plan.md). This is a test device, not the final minimum system requirement.
 
+## Development sandbox
+
+A pinned CachyOS x86-64-v3 Docker environment with Rust, ArchISO and QEMU/KVM is defined in [tools/sandbox](tools/sandbox/README.md). It keeps source read-only and separates build output and ISO work into Docker volumes.
+
 ## Contributing
 
 The project is in its foundation phase. Start with architecture discussions and small, focused changes. Proposed changes should explain their motivation, alternatives, and impact on the user experience.

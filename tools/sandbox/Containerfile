@@ -1,0 +1,35 @@
+# Pinned CachyOS x86-64-v3 development base.
+# Refresh this digest only with a deliberate review of the upstream image.
+FROM docker.io/cachyos/distrobox@sha256:292441d363a6bb416601ba2ba446e1ab42dc134cdb591cd8394cdb4ae19f460f
+
+# Pacman transaction hooks in a container can fail when systemd's network
+# namespace sandbox is unavailable. This relaxes that hook sandbox only
+# inside this development container.
+RUN sed -i '/^\[options\]/a DisableSandboxNetwork' /etc/pacman.conf \
+    && pacman -Syu --noconfirm \
+    && pacman -S --needed --noconfirm \
+        archiso \
+        git \
+        grub \
+        mkinitcpio-archiso \
+        qemu-img \
+        qemu-system-x86 \
+        qemu-ui-gtk \
+        rust \
+        squashfs-tools \
+    && pacman -Scc --noconfirm
+
+RUN if ! getent passwd 1000 >/dev/null; then \
+        useradd --create-home --uid 1000 --gid users --shell /bin/bash roseos; \
+    fi \
+    && mkdir -p /build-target /iso-work /run/user/1000 \
+    && chown -R 1000:1000 /build-target /iso-work /run/user/1000
+
+ENV CARGO_TARGET_DIR=/build-target
+ENV CARGO_BUILD_JOBS=2
+ENV XDG_RUNTIME_DIR=/run/user/1000
+ENV GDK_BACKEND=wayland
+
+WORKDIR /workspace
+USER 1000:1000
+CMD ["sleep", "infinity"]
