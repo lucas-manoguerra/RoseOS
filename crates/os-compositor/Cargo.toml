@@ -1,0 +1,9 @@
+[package]
+name = "os-compositor"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Future Smithay-based Wayland compositor."
+
+[lints]
+workspace = true

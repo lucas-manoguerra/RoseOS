@@ -1,0 +1,9 @@
+[package]
+name = "os-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Shared domain types for RoseOS."
+
+[lints]
+workspace = true

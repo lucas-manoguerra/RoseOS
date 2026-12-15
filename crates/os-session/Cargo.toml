@@ -1,0 +1,9 @@
+[package]
+name = "os-session"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Desktop session lifecycle orchestration."
+
+[lints]
+workspace = true

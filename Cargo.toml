@@ -1,0 +1,22 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/os-core",
+  "crates/os-ui-contract",
+  "crates/os-session",
+  "crates/os-compositor",
+  "crates/os-shell",
+  "apps/os-launcher",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "LicenseRef-TBD"
+repository = "https://github.com/lucas-manoguerra/RoseOS"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = "warn"
