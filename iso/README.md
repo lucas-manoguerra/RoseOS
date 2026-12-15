@@ -1,26 +1,35 @@
 # RoseOS live image
 
-The intended image builder is Arch Linux's official archiso toolchain (mkarchiso).
+RoseOS will maintain its own live image profile based on CachyOS-compatible image tooling.
 
 ## Current status
 
-No bootable RoseOS ISO profile exists yet. This directory documents the build entry point; the profile will be added after the initial package set, boot flow and live-session requirements are defined.
+No bootable RoseOS ISO profile exists yet. This directory documents the build direction; the actual profile will be added after the initial package set, boot flow and live-session requirements are defined.
 
-## Planned profile
+## Build approach
 
-A future profile will contain the standard ArchISO profile structure, including:
+CachyOS maintains CachyOS-Live-ISO, whose documented workflow uses its buildiso.sh wrapper and ArchISO/mkarchiso tooling, with CachyOS-specific dependencies and configuration. RoseOS should use that project as the technical reference and validate its build dependencies and licensing before adapting scripts.
 
-- profiledef.sh
-- packages.x86_64
-- pacman.conf
-- airootfs/ for live-environment configuration
-- bootloader assets and configuration
+The RoseOS profile must be maintained in this repository and own its package selection, live environment, defaults, branding and release metadata. Do not simply rename or redistribute the CachyOS desktop image.
 
-Use the upstream Arch Linux releng profile as a reference rather than copying undocumented assumptions. Build from a clean Arch Linux environment with mkarchiso, then test UEFI boot, hardware discovery, networking, logging and shutdown in both a VM and physical hardware.
+## Compatibility policy
 
-The first milestone is a developer/live image, not an installer. Do not describe it as installable until disk installation, bootloader setup, encryption choices, failure recovery and update behavior have been implemented and tested.
+The initial target is x86_64 hardware with a broadly compatible baseline. Do not require an optimized x86-64-v3 or x86-64-v4 CPU tier in the first image. Optional optimized packages can be evaluated separately after compatibility detection and fallback behavior are implemented.
+
+## First milestone
+
+The first milestone is a developer/live image, not an installer. Test:
+
+- UEFI boot in a virtual machine and on physical hardware;
+- hardware discovery and graphics fallback;
+- networking and package repository access;
+- logs, reboot and shutdown;
+- boot and live-session behavior with the selected kernel.
+
+Do not describe the image as installable until disk installation, bootloader setup, encryption choices, failure recovery and update behavior have been implemented and tested.
 
 ## Upstream references
 
-- [Archiso profile documentation](https://github.com/archlinux/archiso/blob/master/docs/README.profile.rst)
-- [mkarchiso manual](https://man.archlinux.org/man/mkarchiso.1.en)
+- [CachyOS Live ISO build project](https://github.com/CachyOS/CachyOS-Live-ISO)
+- [CachyOS project](https://cachyos.org/)
+- [CachyOS kernel and repository notes](https://github.com/CachyOS/linux-cachyos)

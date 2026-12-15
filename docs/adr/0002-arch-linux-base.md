@@ -1,6 +1,6 @@
 # ADR 0002: Use Arch Linux as the base distribution
 
-- **Status:** Accepted
+- **Status:** Superseded by [ADR 0003](0003-cachyos-base.md)
 - **Date:** 2026-12-14
 
 ## Context
@@ -30,3 +30,8 @@ The project must not imply that it is an official Arch Linux project. RoseOS bra
 
 - **Build a distribution from scratch:** rejected because it would require maintaining a much larger operating-system stack.
 - **Fork another desktop distribution:** rejected because the project wants control over its own platform architecture while retaining Arch's package ecosystem.
+
+
+## Update
+
+This decision was superseded on 2026-12-14 when RoseOS selected CachyOS as its base distribution. See ADR 0003.

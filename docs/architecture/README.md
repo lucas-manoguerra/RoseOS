@@ -2,7 +2,7 @@
 
 ## Distribution base
 
-RoseOS uses Arch Linux as its upstream base. See [Arch Linux base system](arch-linux-base.md) for package, system integration and image strategy.
+RoseOS uses CachyOS as its upstream base distribution. CachyOS is Arch-based, but its repositories, optimized package variants and image integration must be treated as CachyOS-specific. See [CachyOS base system](cachyos-base.md) for package, system integration and image strategy.
 
 ## High-level boundaries
 
