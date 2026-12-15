@@ -13,7 +13,6 @@ members = [
 version = "0.1.0"
 edition = "2024"
 license = "LicenseRef-TBD"
-repository = "https://github.com/lucas-manoguerra/RoseOS"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

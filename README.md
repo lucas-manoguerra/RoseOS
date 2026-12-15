@@ -2,7 +2,7 @@
 
 **A Rust-first Linux distribution with a premium, cohesive desktop experience.**
 
-RoseOS is an open-source project exploring a complete Linux desktop operating system: a Wayland compositor built with Smithay, a purpose-designed shell, and a carefully integrated system experience.
+RoseOS is a public development project exploring a complete Arch Linux-based desktop operating system: a Wayland compositor built with Smithay, a purpose-designed shell, and a carefully integrated system experience.
 
 ## Project principles
 
@@ -15,7 +15,7 @@ RoseOS is an open-source project exploring a complete Linux desktop operating sy
 
 ## Current status
 
-Early architecture and workspace bootstrap. This is not yet an installable distribution.
+Early architecture and workspace bootstrap. Arch Linux is the selected base distribution. RoseOS is not yet an installable distribution; the Arch image profile, package set, installer and first graphical session are still under development.
 
 ## Workspace
 
@@ -40,7 +40,7 @@ cargo test --workspace
 
 ## Architecture
 
-See [Architecture](docs/architecture/README.md) and [ADR 0001](docs/adr/0001-platform-architecture.md).
+See [Architecture](docs/architecture/README.md), [Arch Linux base design](docs/architecture/arch-linux-base.md), [ADR 0001](docs/adr/0001-platform-architecture.md) and [ADR 0002](docs/adr/0002-arch-linux-base.md).
 
 ## Contributing
 

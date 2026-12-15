@@ -1,5 +1,9 @@
 # RoseOS architecture
 
+## Distribution base
+
+RoseOS uses Arch Linux as its upstream base. See [Arch Linux base system](arch-linux-base.md) for package, system integration and image strategy.
+
 ## High-level boundaries
 
 - **Platform services:** Linux kernel, systemd/logind, D-Bus, PipeWire, NetworkManager, polkit, portals and compatibility layers.
