@@ -44,7 +44,7 @@ See [Architecture](docs/architecture/README.md), [CachyOS base design](docs/arch
 
 ## Hardware reference
 
-The first local validation target is documented in [Hardware reference: ASUS VivoBook X512DAP/F512DA](docs/hardware/reference-device.md). This is a test device, not the final minimum system requirement.
+The first local validation target and bring-up checklist are documented in [Hardware reference: ASUS VivoBook X512DAP/F512DA](docs/hardware/reference-device.md) and [first hardware bring-up plan](docs/hardware/bring-up-plan.md). This is a test device, not the final minimum system requirement.
 
 ## Contributing
 
