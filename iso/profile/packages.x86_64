@@ -1,0 +1,54 @@
+# Base system and CachyOS kernel.
+base
+linux-cachyos-lts
+amd-ucode
+cachyos-keyring
+cachyos-mirrorlist
+cachyos-v3-mirrorlist
+pacman-mirrorlist
+
+# Firmware for the ASUS reference laptop (AMD APU and Realtek Wi-Fi).
+linux-firmware-amdgpu
+linux-firmware-realtek
+linux-firmware-other
+sof-firmware
+
+# Boot and live-session infrastructure.
+grub
+efibootmgr
+mkinitcpio-archiso
+arch-install-scripts
+sudo
+
+# Network and Bluetooth.
+networkmanager
+wpa_supplicant
+bluez
+bluez-utils
+
+# Audio and graphics userspace.
+pipewire
+pipewire-alsa
+pipewire-pulse
+wireplumber
+alsa-utils
+mesa
+vulkan-radeon
+vulkan-tools
+libinput
+libinput-tools
+
+# Hardware diagnostics.
+pciutils
+usbutils
+ethtool
+dmidecode
+nvme-cli
+smartmontools
+upower
+brightnessctl
+
+# Basic recovery and development tools.
+git
+nano
+less

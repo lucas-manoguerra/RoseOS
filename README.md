@@ -15,7 +15,7 @@ RoseOS is a public development project exploring a complete CachyOS-based deskto
 
 ## Current status
 
-Early architecture and workspace bootstrap. CachyOS is the selected base distribution. RoseOS is not yet an installable distribution; its CachyOS integration, image profile, package set, installer and first graphical session are still under development.
+RoseOS has a CachyOS-based Developer Live 0.1.0 image. UEFI/GRUB boot, the CachyOS LTS kernel, systemd, a serial root shell, NetworkManager and signed CachyOS repository synchronization have been verified in QEMU/KVM. The first target is the local ASUS VivoBook X512DAP/F512DA. RoseOS is not yet an installable distribution or a graphical desktop; physical hardware validation, the compositor and shell are still under development.
 
 ## Workspace
 
@@ -48,7 +48,7 @@ The first local validation target and bring-up checklist are documented in [Hard
 
 ## Development sandbox
 
-A pinned CachyOS x86-64-v3 Docker environment with Rust, ArchISO and QEMU/KVM is defined in [tools/sandbox](tools/sandbox/README.md). It keeps source read-only and separates build output and ISO work into Docker volumes.
+A pinned CachyOS x86-64-v3 Docker environment with Rust, ArchISO and QEMU/KVM is defined in [tools/sandbox](tools/sandbox/README.md). It keeps source read-only and separates build output and ISO work into Docker volumes. The first live profile and build instructions are in [iso](iso/README.md).
 
 ## Contributing
 

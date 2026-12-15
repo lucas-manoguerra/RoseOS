@@ -1,0 +1,5 @@
+RoseOS Developer Live 0.1.0
+Base: CachyOS
+Target: ASUS VivoBook X512DAP/F512DA
+Profile: UEFI x86_64, CachyOS LTS kernel
+Status: Hardware bring-up image; not an installer.

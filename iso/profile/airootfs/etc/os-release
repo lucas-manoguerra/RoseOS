@@ -1,0 +1,11 @@
+NAME="RoseOS"
+PRETTY_NAME="RoseOS Developer Live 0.1.0"
+ID=roseos
+ID_LIKE="cachyos arch"
+BUILD_ID=rolling
+ANSI_COLOR="38;2;214;112;145"
+HOME_URL="https://github.com/lucas-manoguerra/RoseOS"
+DOCUMENTATION_URL="https://github.com/lucas-manoguerra/RoseOS/tree/main/docs"
+SUPPORT_URL="https://github.com/lucas-manoguerra/RoseOS/issues"
+BUG_REPORT_URL="https://github.com/lucas-manoguerra/RoseOS/issues"
+LOGO=roseos

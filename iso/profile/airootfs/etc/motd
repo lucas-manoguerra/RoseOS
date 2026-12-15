@@ -1,0 +1,20 @@
+  ____                      ___  ____
+ |  _ \ ___  ___  ___  ___  / _ \/ ___|
+ | |_) / _ \/ __|/ _ \/ __|| | | \___ \
+ |  _ <  __/\__ \  __/\__ \| |_| |___) |
+ |_| \_\___||___/\___||___/ \___/|____/
+
+RoseOS Developer Live 0.1.0
+CachyOS base · x86-64-v3 · ASUS reference bring-up
+
+This is a development image, not an installer.
+The internal disk is not mounted or modified automatically.
+
+Useful commands:
+  lspci -k         PCI devices and kernel drivers
+  lsusb            USB devices
+  nmcli            NetworkManager status
+  aplay -l         Audio devices
+  nvme list        NVMe devices
+
+Project: https://github.com/lucas-manoguerra/RoseOS

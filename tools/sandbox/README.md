@@ -71,13 +71,21 @@ Cargo output is stored in the roseos-cargo-target volume, not in the source tree
 
 ## QEMU/KVM
 
-A VM can run inside this container using KVM acceleration. Once an ISO is available in /iso-work, start it with:
+A VM can run inside this container using KVM acceleration. The default mode is the interactive serial console, appropriate for the current console-first image:
 
-    docker exec -it roseos-cachyos-sandbox /workspace/tools/sandbox/run-vm.sh /iso-work/roseos-live.iso
+    docker exec -i roseos-cachyos-sandbox /workspace/tools/sandbox/run-vm.sh /iso-work/roseos-out/roseos-0.1.0-x86_64.iso
 
-The script uses UEFI/OVMF, 2 virtual CPUs, 2 GiB RAM, a virtio display and user-mode networking. It does not attach a virtual hard disk by default, so the guest cannot install to or modify the host's internal NVMe. For future installer tests, create a separate disposable qcow2 disk under /iso-work and attach only that file.
+The script uses UEFI/OVMF, 2 virtual CPUs, 2 GiB RAM, standard VGA, user-mode networking and QEMU/KVM. It does not attach a virtual hard disk by default, so the guest cannot install to or modify the host's internal NVMe.
 
-QEMU's GTK display uses the mounted Wayland socket. If the display cannot open, do not weaken host permissions; use an isolated VNC/noVNC setup instead. A VM tests boot, kernel, initramfs, graphical session and virtual devices. It does not validate the laptop's physical Wi-Fi, battery, suspend or AMD GPU driver.
+For a GTK window, use GUI mode:
+
+    docker exec -it roseos-cachyos-sandbox /workspace/tools/sandbox/run-vm.sh --gui /iso-work/roseos-out/roseos-0.1.0-x86_64.iso
+
+GUI mode exposes a QEMU monitor socket at /iso-work/roseos-qemu-monitor.sock and a bidirectional serial socket at /iso-work/roseos-serial.sock. Connect to the serial console from another terminal with:
+
+    docker exec -it roseos-cachyos-sandbox python /workspace/tools/sandbox/serial-console.py
+
+The GTK framebuffer is currently black in this host/VM combination; direct serial mode has been verified. The VM validates boot, kernel, initramfs, systemd, virtual networking and package repository sync. It does not validate the laptop's physical Wi-Fi, battery, suspend or AMD GPU driver. For future installer tests, create a separate disposable qcow2 disk under /iso-work and attach only that file.
 
 ## ISO build storage
 
@@ -91,3 +99,19 @@ All ISO build files must be placed under /iso-work, backed by the roseos-iso-wor
 - QEMU guests must use disposable virtual disks.
 - Never pass /dev/nvme0n1, a host partition, or the host EFI system partition into a guest.
 - Do not flash an ISO to physical media or install to the laptop without explicit approval.
+
+## Build the first RoseOS live ISO
+
+The Archiso builder needs to mount proc, sysfs and dev inside its chroot. The everyday development container intentionally does not have this capability. Use the separate, disposable builder instead:
+
+    tools/sandbox/build-iso.sh
+
+The builder receives only the mount/chroot capabilities required by Archiso, plus an isolated source read-only mount and two Docker volumes. It does not receive host block devices and is not run in privileged mode. The required seccomp/AppArmor relaxation is confined to this short-lived build container.
+
+The completed image and SHA-256 checksum remain under /iso-work/roseos-out in the roseos-iso-workspace volume. They are not written into the Ubuntu source tree or internal disk partitions. The current 0.1.0 image booted successfully in QEMU/KVM; see the live-image validation notes in iso/README.md.
+
+Connect to the live serial terminal (the image provides a root autologin on ttyS0 for this developer-only live session):
+
+    docker exec -it roseos-cachyos-sandbox python /workspace/tools/sandbox/serial-console.py
+
+Press Ctrl+] to disconnect from the serial console without stopping the VM.

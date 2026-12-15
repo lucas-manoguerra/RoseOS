@@ -31,4 +31,7 @@ jobs:
         run: cargo test --workspace
 
       - name: Check sandbox scripts
-        run: bash -n tools/sandbox/run-vm.sh
+        run: |
+          bash -n tools/sandbox/run-vm.sh
+          bash -n tools/sandbox/build-iso.sh
+          python -m py_compile tools/sandbox/estimate-packages.py tools/sandbox/serial-console.py

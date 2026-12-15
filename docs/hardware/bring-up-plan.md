@@ -2,7 +2,7 @@
 
 - **Target:** ASUS VivoBook X512DAP/F512DA.
 - **Base:** CachyOS, x86-64-v3 package tier.
-- **Status:** Host inventory and CachyOS developer sandbox complete; QEMU/KVM smoke test passed; live-ISO boot pending.
+- **Status:** Host inventory, CachyOS developer sandbox and first RoseOS Live ISO complete; UEFI/GRUB/kernel/systemd/serial login verified in QEMU/KVM; physical ASUS tests pending.
 
 ## Goal
 
@@ -25,20 +25,19 @@ Make the first RoseOS developer/live image boot and run reliably on the local AS
 
 ## Build and test constraints
 
-The current Ubuntu host has 9.2 GiB of visible RAM and approximately 17 GB free on its 119.2 GB NVMe after creating the development sandbox. That space is tight for a full desktop ISO build. First estimate the chosen profile's build/output footprint; do not start the full CachyOS desktop profile. ISO work is isolated in the roseos-iso-workspace Docker volume, but that volume still consumes the same physical NVMe.
+The current Ubuntu host has 9.2 GiB of visible RAM and approximately 17 GB free on its 119.2 GB NVMe at the last storage check. That space is tight for a full desktop ISO build. The 903 MiB Developer Live image built successfully using the small, hardware-specific package set. ISO work is isolated in the roseos-iso-workspace Docker volume, but that volume still consumes the same physical NVMe. Do not start the full upstream CachyOS desktop profile on this laptop.
 
 CachyOS's Live ISO build script only uses its RAM-backed build directory when requested on systems with more than 23 GB RAM. This laptop does not meet that threshold. Use disk-backed build storage on a separate drive.
 
-A pinned CachyOS Docker sandbox now provides Rust, ArchISO and QEMU. The RoseOS workspace is mounted read-only, Cargo output and ISO work live in separate Docker volumes, and the container is limited to 2 CPUs and 3 GiB RAM. The host's /dev/kvm is available inside the container; a QEMU/KVM start-stop smoke test passed. The GTK/Wayland VM launcher is prepared, but no ISO has been booted yet. VM tests will check boot and virtual hardware before a later physical live-USB test on the ASUS.
+A pinned CachyOS Docker sandbox provides Rust, ArchISO and QEMU. The RoseOS workspace is mounted read-only, Cargo output and ISO work live in separate Docker volumes, and the container is limited to 2 CPUs and 3 GiB RAM. The host's /dev/kvm is available inside the container. The Developer Live ISO was booted in QEMU/KVM with UEFI/OVMF and no guest disk. systemd reached running, Bash root autologin worked on the serial console, NetworkManager connected the virtio NIC, DNS resolved the CachyOS mirror and pacman synchronized the signed CachyOS/Arch repository databases. The GTK framebuffer is still black in this setup, so use the serial console for VM interaction. Physical AMDGPU/Vega and RTL8821CE support remain untested.
 
 ## Test order
 
-1. Create a small RoseOS live profile tailored to the ASUS reference device.
-2. Estimate package, work-directory, squashfs and ISO sizes before starting the build.
-3. Build the image in the roseos-iso-workspace volume.
-4. Boot it in QEMU/KVM with UEFI/OVMF and a disposable or absent virtual disk.
-5. Confirm boot, kernel, initramfs, live session and virtual networking.
-6. Only after the VM boot passes, plan a separate physical USB test to validate the actual AMD GPU, Realtek Wi-Fi, audio, touchpad, camera, battery and suspend/resume.
+1. Keep the current Developer Live ISO profile as the first known-good boot baseline.
+2. Track down the black GTK framebuffer and non-fatal Kernel Core Pattern Register warning without regressing the serial live shell.
+3. Add a basic automated first-boot diagnostic script to record kernel modules, device IDs, systemd state and network/audio presence.
+4. Plan a physical USB test on the ASUS after reviewing the device identity and obtaining explicit approval before writing external media.
+5. Validate the actual AMDGPU/Vega display, RTL8821CE Wi-Fi, Bluetooth, audio, ELAN touchpad, webcam, battery, NVMe and suspend/resume.
 
 ## Safety rules
 
